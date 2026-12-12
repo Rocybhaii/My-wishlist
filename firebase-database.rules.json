@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "wishlists": {
+      "$listId": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f3ed"><title>My Wishlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">✳</span> MY WISHLIST</a>
+  <div class="top-actions"><span id="syncStatus" class="sync"><i></i> Connecting…</span><button class="button button-dark" id="shareBtn">↗ Share wishlist</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">A LITTLE COLLECTION OF LOVELY THINGS</div>
+    <h1>My Wishlist<span class="dot">.</span></h1>
+    <p class="intro">Things I love, things I dream about, and thoughtful gifts that would make my day.</p>
+    <div class="hero-meta"><span>✦ Curated with love</span><span id="itemCount">0 items</span></div>
+  </section>
+  <section class="toolbar">
+    <div><div class="section-kicker">THE COLLECTION</div><h2>Things worth wishing for</h2></div>
+    <button class="button button-dark" id="addBtn">＋ Add an item</button>
+  </section>
+  <div id="notice" class="notice" hidden></div>
+  <section id="grid" class="grid"></section>
+  <section id="empty" class="empty" hidden><div class="empty-icon">✧</div><h3>Your wishlist starts here</h3><p>Add something you have been dreaming about.</p><button class="button button-dark" id="emptyAdd">＋ Add your first item</button></section>
+  <footer><span>MADE OF LITTLE WISHES ✳</span><span>Anyone with this link can view, edit & reserve gifts.</span></footer>
+</main>
+<dialog id="itemDialog">
+<form id="itemForm" method="dialog">
+  <div class="dialog-head"><div><div class="section-kicker">ADD TO YOUR COLLECTION</div><h2 id="dialogTitle">A new little wish</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+  <input type="hidden" id="itemId">
+  <label>What is it called?<input id="title" required maxlength="100" placeholder="e.g. A beautiful everyday bag"></label>
+  <div class="two"><label>Price (optional)<input id="price" maxlength="40" placeholder="e.g. ₹2,499"></label><label>Category<select id="category"><option>Fashion</option><option>Tech</option><option>Beauty</option><option>Home</option><option>Books</option><option>Experiences</option><option>Other</option></select></label></div>
+  <label>Product image URL<input id="image" type="url" placeholder="https://…"></label>
+  <label>Where can someone find it? (URL)<input id="url" type="url" placeholder="https://shop…"></label>
+  <label>Little note<textarea id="note" rows="2" maxlength="220" placeholder="Colour, size, why you love it…"></textarea></label>
+  <div class="dialog-actions"><button type="button" class="button button-plain" id="cancelDialog">Cancel</button><button class="button button-dark" type="submit">Save wish</button></div>
+</form>
+</dialog>
+<dialog id="shareDialog">
+<div class="share-content"><button class="close close-share" id="closeShare">×</button><div class="section-kicker">PASS THE WISHES ALONG</div><h2>Share the good things.</h2><p>Anyone with this link can view, add, edit, delete and reserve items on this wishlist.</p><div class="copy-row"><input id="shareUrl" readonly><button class="button button-dark" id="copyBtn">Copy</button></div><p class="small-note">Keep this link among people you trust. It grants editing access.</p></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>
